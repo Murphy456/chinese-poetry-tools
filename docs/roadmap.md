@@ -16,13 +16,13 @@
 
 [工具扩展 #23](https://github.com/Murphy456/chinese-poetry-tools/issues/23)仅纳入出处检索，[收藏 #21](https://github.com/Murphy456/chinese-poetry-tools/issues/21)仅纳入本地备份。两个旧任务均保留其余范围。
 
-## 下一版 V2.4 · 飞花令练习与挑战
+## 飞花令 V2.4 已上线
 
 [正式规格](specs/feihua-v2-4.md) · [15 项实施任务与依赖](tasks/feihua-v2-4.md) · [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59)
 
 本轮承接 #23 的飞花令练习与挑战。保留查句入口，新增自由练习、限时挑战、人机对战和每日挑战。复盘后可查出处、重练、备份或分享成绩。成绩海报限定在本次挑战，通用诗词图片和起名分享卡片继续独立规划。
 
-先并行评审完整原型、核验全库分句，再按依赖逐项开发。确认的 32 项选择见规格 §08。[规则校准与本地验收](verification/feihua-v2-4/README.md)已记录，发布状态以总任务 #59 与公网复测为准。
+先并行评审完整原型、核验全库分句，再按依赖逐项开发。确认的 32 项选择见规格 §08。[规则校准与本地验收](verification/feihua-v2-4/README.md)已记录，PR #75 已合并，[Pages 与公网复测](verification/feihua-v2-4/README.md)通过。真实手机软键盘验证继续跟踪 #76。
 
 ## 后续方向
 

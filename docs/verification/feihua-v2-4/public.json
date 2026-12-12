@@ -1,0 +1,23 @@
+[
+  {
+    "path": "",
+    "status": 200
+  },
+  {
+    "path": "naming/",
+    "status": 200
+  },
+  {
+    "path": "feihua/?char=月",
+    "status": 200
+  },
+  {
+    "path": "feihua/play/",
+    "status": 200
+  },
+  {
+    "free": "10 points, simplified/traditional duplicate, reload restore, recap, original verified",
+    "duel": "real opponent reply, mobile no overflow",
+    "errors": []
+  }
+]

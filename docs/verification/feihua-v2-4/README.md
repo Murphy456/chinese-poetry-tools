@@ -2,7 +2,7 @@
 
 [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59) · [规格](../../specs/feihua-v2-4.md) · [15 项任务](../../tasks/feihua-v2-4.md)
 
-记录日期为 2026 年 12 月 12 日。用户已授权实施、自行验证并上线。此处记录本地执行、独立代码审查和代理自主试局。未将这些行为记作用户试用或真实手机测试。公网结论在总任务补充。
+记录日期为 2026 年 12 月 12 日。用户已授权实施、自行验证并上线。此处记录本地执行、独立代码审查和代理自主试局。未将这些行为记作用户试用或真实手机测试。公网复测已经完成，详情见本页最后一节及总任务。
 
 ## 采用的规则
 
@@ -61,3 +61,13 @@
 完成 PR 检查后合并 master，等待 Pages 的 build 与 deploy 均成功，再从公网验证首页、新雅集、旧查句、起名、刷新和原作跳转。只有实际公网验证后才关闭总任务。上一版本的回退点为 7938db210c01132b86c4e52b364afc5790d223b0，代码功能回退至该提交时同时保留原始语料。
 
 可撤回本轮应用改动并重新部署，也可在新一轮修正中保留本机记录的版本读取。备份包含私人练习内容，分享入口不携带它。
+
+## 公网发布结果
+
+[PR #75](https://github.com/Murphy456/chinese-poetry-tools/pull/75) 已合并，发布提交为 0b9eea25f3ef747b878472de4f9df46e9e47db45。[Pages 工作流](https://github.com/Murphy456/chinese-poetry-tools/actions/runs/48997168292) 的 build、deploy 均成功。
+
+从独立浏览器上下文访问真实 HTTPS 站点。首页、起名、旧查句、新雅集均返回 200，内容完成加载。雅集实答「明月松间照」得 10 分，繁体重答不重复计分；刷新恢复成绩与场次；结束后查看复盘，点出处能定位王维《山居秋暝》原作。360 像素宽度下实答对战，对手正确接句，页面无横向溢出，未见浏览器脚本异常。逐项结果见 [public.json](public.json)。
+
+[进入飞花令雅集](https://murphy456.github.io/chinese-poetry-tools/feihua/play/) · [保留的查句入口](https://murphy456.github.io/chinese-poetry-tools/feihua/)
+
+尚无真实 Android/iOS 软键盘证据，已由 [后续验证 #76](https://github.com/Murphy456/chinese-poetry-tools/issues/76) 跟踪。该项没有标记为真机通过。

@@ -2,7 +2,7 @@
 
 [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59) · [正式规格](../specs/feihua-v2-4.md) · [术语](../../CONTEXT.md) · [路线图](../roadmap.md)
 
-已完成实现及本地验证，见[规则与验收记录](../verification/feihua-v2-4/README.md)。完整流程由代理自主试用，未将其记录为人工确认。合并、部署和公网状态以总任务 #59 的后续记录为准。
+已完成实现、本地验证和公网发布，见[规则与验收记录](../verification/feihua-v2-4/README.md)。完整流程由代理自主试用，未将其记录为人工确认。PR #75 已合并，Pages 部署与公网复测通过。真实手机软键盘验证在 #76 保留。
 
 ## 顺序
 

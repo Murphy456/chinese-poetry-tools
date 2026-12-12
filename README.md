@@ -4,7 +4,7 @@
 
 在原始 chinese-poetry 数据库上建设的纯静态网站：诗词起名、飞花令查句、收藏与原作对照。默认分支保持 `master`，上游数据目录不移动、不改写。
 
-- 飞花令 V2.4 · [实现与验收](docs/verification/feihua-v2-4/README.md) · [练习与挑战规格](docs/specs/feihua-v2-4.md) · [15 项任务与依赖](docs/tasks/feihua-v2-4.md) · [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59)
+- 飞花令 V2.4 已上线 · [进入雅集](https://murphy456.github.io/chinese-poetry-tools/feihua/play/) · [实现与验收](docs/verification/feihua-v2-4/README.md) · [练习与挑战规格](docs/specs/feihua-v2-4.md) · [15 项任务与依赖](docs/tasks/feihua-v2-4.md) · [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59)
 - 诗词检索 V2.3 · [验收与复测](docs/verification/search-v2-3/README.md)· [诗词检索与出处查询规格](docs/specs/poetry-search-v2-3.md) · [任务与依赖](docs/tasks/search-v2-3.md) · [路线图](docs/roadmap.md)
 - 网站源代码：[site/](site/)
 - 需求与验收：[v1基础规格](docs/specs/poetry-toolbox-v1.md) · [已上线起名v2 spec](docs/specs/poetry-naming-v2.md)
