@@ -8,17 +8,20 @@
   },
   "scripts": {
     "dev": "vite site --config vite.config.js --host 0.0.0.0",
-    "data:build": "node --max-old-space-size=4096 scripts/build-data.mjs && node scripts/build-search.mjs",
+    "data:build": "node --max-old-space-size=4096 scripts/build-data.mjs && node scripts/build-search.mjs && node --max-old-space-size=4096 scripts/build-game.mjs",
     "build": "npm run data:build && vite build site --config vite.config.js --base=./ --outDir ../dist --emptyOutDir",
     "preview": "vite preview site --host 0.0.0.0 --outDir ../dist",
     "test": "node --test tests/*.test.mjs",
     "check": "npm run build && npm test",
-    "test:browser": "node tests/browser.mjs && node tests/search-browser.mjs",
-    "test:perf": "node tests/search-perf.mjs"
+    "test:browser": "node tests/browser.mjs && node tests/search-browser.mjs && node tests/game-browser.mjs",
+    "test:perf": "node tests/search-perf.mjs && node tests/game-perf.mjs",
+    "test:game-data": "node --max-old-space-size=4096 scripts/verify-game.mjs",
+    "test:game-trials": "node scripts/game-trials.mjs"
   },
   "dependencies": {
     "opencc-js": "1.4.2",
-    "pinyin-pro": "3.29.5"
+    "pinyin-pro": "3.29.5",
+    "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
     "playwright": "^1.62.1",

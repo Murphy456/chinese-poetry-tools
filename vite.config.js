@@ -12,6 +12,7 @@ export default defineConfig({
     },
   }],
   build: { rolldownOptions: { input: {
+    game: path.resolve('site/feihua/play/index.html'),
     author: path.resolve('site/author/index.html'),
     poem: path.resolve('site/poem/index.html'),
     search: path.resolve('site/search/index.html'),
