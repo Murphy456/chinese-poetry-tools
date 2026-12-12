@@ -44,10 +44,14 @@ jobs:
         run: npm run build
       - name: Validate names, filters, and full search index
         run: npm test
+      - name: Verify every game clause against original paragraphs
+        run: npm run test:game-data
       - name: Install browser for interaction checks
         run: npx playwright install --with-deps chromium
       - name: Check tools, failure states, and mobile layouts
         run: npm run test:browser
+      - name: Check search and game response budgets
+        run: npm run test:perf
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4

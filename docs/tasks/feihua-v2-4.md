@@ -2,7 +2,7 @@
 
 [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59) · [正式规格](../specs/feihua-v2-4.md) · [术语](../../CONTEXT.md) · [路线图](../roadmap.md)
 
-当前完成规格与任务拆分。完整原型评审和全库验证排在首批，尚未开始正式开发。任务状态与验收证据以 GitHub 为准。
+已完成实现及本地验证，见[规则与验收记录](../verification/feihua-v2-4/README.md)。完整流程由代理自主试用，未将其记录为人工确认。合并、部署和公网状态以总任务 #59 的后续记录为准。
 
 ## 顺序
 

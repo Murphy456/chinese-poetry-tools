@@ -1,0 +1,1082 @@
+[
+  {
+    "char": "花",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 5,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 7,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "花",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 10,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "花",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 26,
+    "playerTurns": 7,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "花",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 17,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 8,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "月",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 36,
+    "playerTurns": 11,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "月",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 5,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 32,
+    "playerTurns": 6,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "春",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 7,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "风",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "风",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 32,
+    "playerTurns": 7,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "风",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "山",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 33,
+    "playerTurns": 6,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "山",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 6,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 10,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "水",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "水",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 26,
+    "playerTurns": 10,
+    "result": "精选玩家用尽"
+  },
+  {
+    "char": "水",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 18,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 31,
+    "playerTurns": 5,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "云",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 12,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 1,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "雨",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 5,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "初学书童",
+    "length": "any",
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "初学书童",
+    "length": 5,
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "初学书童",
+    "length": 7,
+    "reserve": 3,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "青衫学子",
+    "length": "any",
+    "reserve": 6,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "青衫学子",
+    "length": 5,
+    "reserve": 6,
+    "playerTurns": 2,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "青衫学子",
+    "length": 7,
+    "reserve": 6,
+    "playerTurns": 3,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "游方诗客",
+    "length": "any",
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "游方诗客",
+    "length": 5,
+    "reserve": 12,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "游方诗客",
+    "length": 7,
+    "reserve": 12,
+    "playerTurns": 4,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "翰林学士",
+    "length": "any",
+    "reserve": 24,
+    "playerTurns": 13,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "翰林学士",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "翰林学士",
+    "length": 7,
+    "reserve": 24,
+    "playerTurns": 6,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "诗坛宗师",
+    "length": "any",
+    "reserve": 48,
+    "playerTurns": 25,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "诗坛宗师",
+    "length": 5,
+    "reserve": 24,
+    "playerTurns": 7,
+    "result": "对手无句可接，你赢了"
+  },
+  {
+    "char": "酒",
+    "opponent": "诗坛宗师",
+    "length": 7,
+    "reserve": 48,
+    "playerTurns": 12,
+    "result": "对手无句可接，你赢了"
+  }
+]
