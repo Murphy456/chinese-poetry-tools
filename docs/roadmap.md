@@ -6,9 +6,9 @@
 
 起名 V2.2 [已发布](verification/2026-12-12-naming-v2-2-release.md)。[后续修复](https://github.com/Murphy456/chinese-poetry-tools/commit/ead377748c6283c8c44b477d2dbe8e43ffbbe23c)处理高级筛选布局、飞花令热门字首屏和超时恢复。[五人试用 #44](https://github.com/Murphy456/chinese-poetry-tools/issues/44)及人工读音与出处复核独立跟踪，不作为查诗开工前置。
 
-## 下一版 V2.3
+## 诗词检索 V2.3 已上线
 
-[正式规格](specs/poetry-search-v2-3.md) · [实施任务与先后顺序](tasks/search-v2-3.md)。已完成分支实现，详见[本地验收记录](verification/search-v2-3/README.md)。公网状态以发布记录为准。
+[正式规格](specs/poetry-search-v2-3.md) · [实施任务与先后顺序](tasks/search-v2-3.md)。[本地验收记录](verification/search-v2-3/README.md) · [发布与公网复测 #46](https://github.com/Murphy456/chinese-poetry-tools/issues/46)。
 
 1. 用完整语料验证静态检索能否又快又准，特别核对跨句、重字、位置和热门词。先看实测，再确定技术方案。
 2. 打通首页查诗、上下文与筛选、全文和诗人页，让读者从几个字找到作品并继续阅读。
@@ -16,15 +16,23 @@
 
 [工具扩展 #23](https://github.com/Murphy456/chinese-poetry-tools/issues/23)仅纳入出处检索，[收藏 #21](https://github.com/Murphy456/chinese-poetry-tools/issues/21)仅纳入本地备份。两个旧任务均保留其余范围。
 
+## 下一版 V2.4 · 飞花令练习与挑战
+
+[正式规格](specs/feihua-v2-4.md) · [15 项实施任务与依赖](tasks/feihua-v2-4.md) · [总任务 #59](https://github.com/Murphy456/chinese-poetry-tools/issues/59)
+
+本轮承接 #23 的飞花令练习与挑战。保留查句入口，新增自由练习、限时挑战、人机对战和每日挑战。复盘后可查出处、重练、备份或分享成绩。成绩海报限定在本次挑战，通用诗词图片和起名分享卡片继续独立规划。
+
+先并行评审完整原型、核验全库分句，再按依赖逐项开发。确认的 32 项选择和待验证参数见规格 §08。统一验收后一次发布。
+
 ## 后续方向
 
-以下均未排入 V2.3。再次立项时按实际反馈决定顺序。
+以下均未排入 V2.4。再次立项时按实际反馈决定顺序。
 
 | 方向 | 启动前要回答的问题 |
 | --- | --- |
 | 翻译、注释、赏析 | 内容从哪里来，如何标注许可、版本、校对责任与异说？ |
 | 朗读与拼音 | 多音字、古今读音和音频来源如何核验？ |
-| 飞花令练习、接龙挑战 | 先用哪些字试练，如何处理重复、异文、判分和申诉？ |
+| 多人飞花令 | 同屏轮流和联网对战分别有哪些实际使用场景？ |
 | 意境、情感与主题选句 | 在哪些真实写作场景下，读者愿意采用推荐？ |
 | 诗词分享图片 | 先验证文字链接分享的缺口，再评估图片排版与出处保留。 |
 | 元曲、五代词等新语料 | 按缺失检索案例评估 [#22](https://github.com/Murphy456/chinese-poetry-tools/issues/22) 的适配、许可、跨集去重和容量。 |
