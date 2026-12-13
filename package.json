@@ -13,10 +13,12 @@
     "preview": "vite preview site --host 0.0.0.0 --outDir ../dist",
     "test": "node --test tests/*.test.mjs",
     "check": "npm run build && npm test",
-    "test:browser": "node tests/browser.mjs && node tests/search-browser.mjs && node tests/game-browser.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/search-browser.mjs && node tests/game-browser.mjs && node tests/v25-browser.mjs && node tests/v25-resilience.mjs && node tests/v25-layout.mjs",
     "test:perf": "node tests/search-perf.mjs && node tests/game-perf.mjs",
     "test:game-data": "node --max-old-space-size=4096 scripts/verify-game.mjs",
-    "test:game-trials": "node scripts/game-trials.mjs"
+    "test:game-trials": "node scripts/game-trials.mjs",
+    "test:engines": "node tests/v25-browser.mjs && ENGINE=firefox node tests/v25-browser.mjs && ENGINE=webkit node tests/v25-browser.mjs",
+    "test:layout": "node tests/v25-layout.mjs"
   },
   "dependencies": {
     "opencc-js": "1.4.2",
@@ -24,6 +26,7 @@
     "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
+    "axe-core": "4.10.3",
     "playwright": "^1.62.1",
     "vite": "8.4.2"
   }

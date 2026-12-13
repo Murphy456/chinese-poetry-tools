@@ -48,6 +48,7 @@ try{
   await page.getByRole('button',{name:'收藏',exact:true}).first().click();assert.equal(await page.locator('.favorite-count').innerText(),'1');
   await page.reload();await page.locator('.name-card').first().waitFor();assert.equal(await page.locator('.favorite-count').innerText(),'1');
   await page.locator('#open-favorites').click();await page.getByText('保存时的解释',{exact:true}).click();assert.ok((await page.locator('.saved-explanation').innerText()).includes('明确条件：全部满足'));await page.goBack();await page.locator('.name-card').first().waitFor();
+  await page.locator('.evidence>summary').first().click();
   assert.ok((await page.locator('.extraction').first().innerText()).includes('取字'));
   await page.getByRole('button',{name:/查看原作/}).first().click();await page.locator('.poem-text').waitFor();
   await page.getByText('对照仓库原文',{exact:true}).click();assert.ok((await page.locator('.original p').allTextContents()).length>0);await page.keyboard.press('Escape');

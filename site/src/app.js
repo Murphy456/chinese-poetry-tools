@@ -78,7 +78,10 @@ function showFavorites() {
 themePicker(showDialog,toast);
 if(history.state?.returnFavorite)$('#open-favorites').focus({preventScroll:true});
 $('#open-favorites').addEventListener('click',()=>history.replaceState({...history.state,returnFavorite:true},''));
-if(page==='style-guide')$('#retry-sample').onclick=()=>{$('#sample-status').textContent='✓ 重试成功'};
+if(page==='style-guide'){
+ $('#retry-sample').onclick=()=>{$('#sample-status').textContent='✓ 重试成功'};
+ $('#sample-kind').onclick=e=>{const chosen=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',String(chosen));e.target.textContent=chosen?'同句 ✓':'同句'};
+}
 if(page==='style-guide')$('#try-dialog').onclick=()=>showDialog('<h2>这是一个示例</h2><p>按 Esc 或关闭按钮返回。</p>');
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast('已复制'); } catch { showDialog(`<h2>复制这份诗意</h2><p>浏览器未允许自动复制，可选中下面的文字手动复制。</p><textarea class="copy-text" readonly aria-label="待复制文本">${esc(text)}</textarea>`); $('.copy-text').select(); }
@@ -122,11 +125,12 @@ async function initFeihua() {
   const form=$('#feihua-form');
   const embedded = JSON.parse($('#first-pages')?.textContent || '{"pages":{}}');
   let ticket=0, result;
+  const initialPage=Number(new URLSearchParams(location.search).get('page'));
   const paint=async(index=0, request=ticket)=>{
     const query = result;
     const {char, total, filters, first} = query;
     $('#line-results').innerHTML='<div class="loading">正在翻到这一页…</div>';
-    $('#feihua-pagination').innerHTML='';
+    $('#feihua-pagination').replaceChildren();
     try {
       let lines, poems;
       if (!index && first) {
@@ -148,6 +152,9 @@ async function initFeihua() {
         const highlighted=Array.from(l.text).map(c=>c===char?`<mark>${esc(c)}</mark>`:esc(c)).join('');
         return `<article class="line-card"><span class="line-number">${String(index*size+i+1).padStart(2,'0')}</span><div class="line-content"><h3>${highlighted}</h3><p class="poem-credit">${esc(p.author)} · ${esc(p.title)}<span class="collection-label">${COLLECTIONS.find(c=>c.id===p.collection).label}</span></p></div>${actions(key,l.poemId)}</article>`;
       }).join(''):empty('这一次，还没有找到','换一个字，或放宽诗集、字数和位置条件再试试。');
+      const currentUrl=new URL(location.href);
+      if(index)currentUrl.searchParams.set('page',String(index+1));else currentUrl.searchParams.delete('page');
+      history.replaceState(history.state,'',currentUrl);
       pagination('#feihua-pagination',index,total,size,n=>paint(n,++ticket)); updateFavoriteButtons();
       $('#feihua-summary').textContent=`找到 ${total.toLocaleString()} 条诗句${total?` · 正在看 ${index*size+1}–${Math.min((index+1)*size,total)} 条`:''}`;
     } catch(error) {
@@ -160,7 +167,7 @@ async function initFeihua() {
   const search=async()=>{
     const filters=Object.fromEntries(new FormData(form)), value=filters.char.trim();
     const request=++ticket;
-    $('#feihua-pagination').innerHTML='';
+    $('#feihua-pagination').replaceChildren();
     $('#random-page').disabled=true;
     $('#feihua-title').textContent='飞花令';
     if(!validateCharacter(value)) {
@@ -184,7 +191,7 @@ async function initFeihua() {
       for(const [key,value] of Object.entries({...filters,char})) if(value)url.searchParams.set(key,value);
       history.replaceState(null,'',url);
       $('#random-page').disabled=!result.total;
-      await paint(0,request);
+      await paint(request===1&&Number.isSafeInteger(initialPage)&&initialPage>0&&initialPage<=Math.ceil(result.total/size)?initialPage-1:0,request);
     } catch(error) {
       if(request!==ticket)return;
       $('#feihua-summary').textContent='未能完成这次查询';

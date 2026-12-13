@@ -1,0 +1,167 @@
+.naming-workspace .name-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.naming-workspace .name-card > * {
+  margin: 0;
+}
+.naming-workspace .name-card h3 {
+  font-size: 29px;
+}
+.naming-workspace .name-card .card-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.name-card .name-warning,
+.name-card .surname-note {
+  font-size: 14px;
+  color: var(--hot);
+}
+.name-card .name-quote {
+  font: 19px/1.7 var(--serif);
+  color: var(--ink);
+}
+.name-card summary,
+.compare-grid a {
+  cursor: pointer;
+  color: var(--btn);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.name-card .evidence {
+  padding-block: 6px;
+}
+.name-card [aria-pressed='true'] {
+  font-weight: 700;
+}
+.results-area {
+  min-width: 0;
+  width: 100%;
+}
+#name-summary:focus,
+.name-card:focus {
+  outline-offset: 2px;
+}
+#compare-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 0;
+  z-index: 12;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  box-shadow: var(--shade);
+}
+#compare-bar > .wrap,
+.chips {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.chips {
+  justify-content: flex-start;
+  overflow: auto;
+  white-space: nowrap;
+  flex: 1;
+  padding: 4px;
+}
+.chips button {
+  padding: 7px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  font-size: 14px;
+  min-height: 38px;
+  flex-shrink: 0;
+}
+#compare-bar p {
+  text-align: center;
+  color: var(--hot);
+  font-size: 14px;
+}
+#comparison {
+  padding: 28px 0;
+}
+#comparison h1 {
+  margin: 15px 0 8px;
+}
+#comparison h2 {
+  font-size: 18px;
+  margin: 22px 0 10px;
+}
+.compare-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+#comparison > p,
+#comparison section:last-of-type {
+  margin-bottom: 24px;
+}
+.compare-grid article {
+  background: var(--panel);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.compare-grid h3 {
+  color: var(--green);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+body.chosen main {
+  padding-bottom: 110px;
+}
+body.chosen :is(a, button, input, select, summary) {
+  scroll-margin-bottom: 105px;
+}
+body.chosen .filter-panel {
+  max-height: calc(100vh - 144px);
+}
+@media (max-width: 850px) {
+  .compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .compare-grid article,
+  .compare-grid button {
+    padding: 12px;
+    font-size: 14px;
+    white-space: normal;
+  }
+  .compare-grid h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 760px) {
+  #compare-bar {
+    bottom: calc(63px + env(safe-area-inset-bottom));
+    padding: 5px 0;
+  }
+  #compare-now {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+  body.chosen .filter-panel {
+    max-height: none;
+  }
+}
+
+.naming-workspace .name-card .text-action {
+  min-height: 36px;
+  font-size: 14px;
+}
+.naming-workspace .name-card .name-quote {
+  margin-top: 6px;
+}
+.naming-workspace .name-card .name-note {
+  font-size: 15px;
+  color: var(--ink);
+}
+.naming-workspace .results-heading h2 {
+  font-size: 23px;
+}

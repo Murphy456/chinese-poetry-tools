@@ -87,7 +87,7 @@
 .reader .work-foot .icon-button{width:auto;gap:5px;display:inline-flex;padding:5px;color:var(--green)}
 .reader .work-foot [data-save]::after{content:attr(aria-label)}
 .reader .work-foot [data-copy]::after{content:'复制全文'}
-#lookup label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#lookup label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px}
 @media(max-width:600px){
   .library{margin-top:22px}
   .library h1{margin:4px 0 16px}
