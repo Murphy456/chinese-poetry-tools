@@ -1,6 +1,6 @@
 # 诗间产品路线图
 
-2026-12-12 更新。进度以 [GitHub Issues](https://github.com/Murphy456/chinese-poetry-tools/issues) 和各版本验收记录为准。
+2026-12-13 更新。进度以 [GitHub Issues](https://github.com/Murphy456/chinese-poetry-tools/issues) 和各版本验收记录为准。
 
 ## 当前线上
 
@@ -24,9 +24,17 @@
 
 先并行评审完整原型、核验全库分句，再按依赖逐项开发。确认的 32 项选择见规格 §08。[规则校准与本地验收](verification/feihua-v2-4/README.md)已记录，PR #75 已合并，[Pages 与公网复测](verification/feihua-v2-4/README.md)通过。真实手机软键盘验证继续跟踪 #76。
 
+## 全站体验 V2.5 · 已选 A，待实施
+
+[正式规格](specs/shijian-v2-5.md) · [16 项任务、依赖与需求对照](tasks/shijian-v2-5.md) · [原型参考图与基线](verification/shijian-v2-5/README.md) · [总任务 #77](https://github.com/Murphy456/chinese-poetry-tools/issues/77)
+
+从「松间照」找到王维原作，再选「清泉」起名、以「月」接诗或收藏。首页采用 A「山水」，桌面与手机同等优先。保留全库检索、起名推荐与飞花令规则。
+
+现状诊断和原型走查已完成。从 [#78](https://github.com/Murphy456/chinese-poetry-tools/issues/78) 公共设计和 [#79](https://github.com/Murphy456/chinese-poetry-tools/issues/79) 可复现检查开始，分项验证后由 [#92](https://github.com/Murphy456/chinese-poetry-tools/issues/92) 综合验收、[#93](https://github.com/Murphy456/chinese-poetry-tools/issues/93) 整版发布。真机专项继续跟踪 [#76](https://github.com/Murphy456/chinese-poetry-tools/issues/76)。当前正式版本仍为 V2.4。
+
 ## 后续方向
 
-以下均未排入 V2.4。再次立项时按实际反馈决定顺序。
+以下均未排入 V2.5。再次立项时按实际反馈决定顺序。
 
 | 方向 | 启动前要回答的问题 |
 | --- | --- |
