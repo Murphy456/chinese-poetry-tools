@@ -20,6 +20,9 @@ const write = (name, obj) => fs.writeFileSync(path.join(out, name), JSON.stringi
 const picks = JSON.parse(fs.readFileSync(path.join(root,'site/src/data/daily.json'),'utf8'));
 const calendar = new Map(picks.map(([uid,quote],index)=>[uid,{quote,index}]));
 if(!picks.length||calendar.size!==picks.length)throw Error('每日选目为空或含重复 UID');
+// Two editions can carry different titles and UIDs but show the same verse.
+const dailyExcerpts = new Set(), dailyTexts = new Set();
+const readingText = s => s.normalize('NFC').replace(/[\p{P}\s]/gu, '');
 const lineSize = 2048, poemSize = 256;
 let lineBuffer = [], poemBuffer = [], lineCount = 0, poemCount = 0, skipped = 0, duplicates = 0, filesCount = 0;
 const postings = new Map(), totals = {}, seenPoems = new Set();
@@ -64,6 +67,11 @@ for (const collection of COLLECTIONS) {
       if (calendar.has(poem.uid)) {
         const {index,quote}=calendar.get(poem.uid);
         if(!quote||!poem.paragraphs.some(line=>line.includes(quote))) throw Error('今日摘句与原作不符 '+poem.uid);
+        const excerpt = readingText(quote), body = readingText(poem.paragraphs.join(''));
+        if (!excerpt || dailyExcerpts.has(excerpt)) throw Error('每日摘句为空或重复 '+poem.uid);
+        if (dailyTexts.has(body)) throw Error('每日正文重复 '+poem.uid);
+        dailyExcerpts.add(excerpt);
+        dailyTexts.add(body);
         write('daily/'+index+'.json',{...poem,quote});
         calendar.delete(poem.uid);
       }
