@@ -1,0 +1,224 @@
+[
+  {
+    "text": "明月松间照",
+    "state": "cold",
+    "ms": 83,
+    "requests": 12,
+    "status": "答对了，+10 分。"
+  },
+  {
+    "text": "明月松间照",
+    "state": "cached",
+    "ms": 36,
+    "requests": 12,
+    "status": "这句本局已用过，不重复计分。"
+  },
+  {
+    "text": "明月松间照",
+    "resources": [
+      {
+        "url": "app-CTZgC4aB.js",
+        "bytes": 103061,
+        "duration": 6.400000000023283
+      },
+      {
+        "url": "app-CJu2P0hg.css",
+        "bytes": 43063,
+        "duration": 6.600000000093132
+      },
+      {
+        "url": "ui-BA2sHCFZ.js",
+        "bytes": 47791,
+        "duration": 3.5
+      },
+      {
+        "url": "t2cn-eFjsxD3v.js",
+        "bytes": 109305,
+        "duration": 4.200000000069849
+      },
+      {
+        "url": "ui-MMp_O62q.css",
+        "bytes": 9058,
+        "duration": 4.099999999976717
+      },
+      {
+        "url": "catalog.json",
+        "bytes": 696118,
+        "duration": 8.199999999953434
+      },
+      {
+        "url": "manifest.json",
+        "bytes": 2827,
+        "duration": 3.5
+      },
+      {
+        "url": "search-worker-C8tjxwqN.js",
+        "bytes": 1768,
+        "duration": -3.099999999976717
+      },
+      {
+        "url": "706.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 44038,
+        "duration": 5.199999999953434
+      },
+      {
+        "url": "24.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 226149,
+        "duration": 2.3999999999068677
+      }
+    ]
+  },
+  {
+    "text": "秦时明月汉时关",
+    "state": "cold",
+    "ms": 62,
+    "requests": 14,
+    "status": "答对了，+10 分。"
+  },
+  {
+    "text": "秦时明月汉时关",
+    "state": "cached",
+    "ms": 31,
+    "requests": 14,
+    "status": "这句本局已用过，不重复计分。"
+  },
+  {
+    "text": "秦时明月汉时关",
+    "resources": [
+      {
+        "url": "app-CTZgC4aB.js",
+        "bytes": 103061,
+        "duration": 7.900000000023283
+      },
+      {
+        "url": "app-CJu2P0hg.css",
+        "bytes": 43063,
+        "duration": 8.79999999993015
+      },
+      {
+        "url": "ui-BA2sHCFZ.js",
+        "bytes": 47791,
+        "duration": 3.200000000069849
+      },
+      {
+        "url": "t2cn-eFjsxD3v.js",
+        "bytes": 109305,
+        "duration": 4
+      },
+      {
+        "url": "ui-MMp_O62q.css",
+        "bytes": 9058,
+        "duration": 3.3999999999068677
+      },
+      {
+        "url": "catalog.json",
+        "bytes": 696118,
+        "duration": 6.400000000023283
+      },
+      {
+        "url": "manifest.json",
+        "bytes": 2827,
+        "duration": 2.6000000000931323
+      },
+      {
+        "url": "search-worker-C8tjxwqN.js",
+        "bytes": 1768,
+        "duration": -2.700000000069849
+      },
+      {
+        "url": "1633.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 45874,
+        "duration": 3.400000000023283
+      },
+      {
+        "url": "5.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 212971,
+        "duration": 6.400000000023283
+      },
+      {
+        "url": "9.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 163368,
+        "duration": 4.5
+      },
+      {
+        "url": "28.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 186784,
+        "duration": 5.799999999930151
+      }
+    ]
+  },
+  {
+    "text": "烟笼寒水月笼沙",
+    "state": "cold",
+    "ms": 64,
+    "requests": 13,
+    "status": "答对了，+10 分。"
+  },
+  {
+    "text": "烟笼寒水月笼沙",
+    "state": "cached",
+    "ms": 33,
+    "requests": 13,
+    "status": "这句本局已用过，不重复计分。"
+  },
+  {
+    "text": "烟笼寒水月笼沙",
+    "resources": [
+      {
+        "url": "app-CTZgC4aB.js",
+        "bytes": 103061,
+        "duration": 6.400000000023283
+      },
+      {
+        "url": "app-CJu2P0hg.css",
+        "bytes": 43063,
+        "duration": 6.599999999976717
+      },
+      {
+        "url": "ui-BA2sHCFZ.js",
+        "bytes": 47791,
+        "duration": 4.399999999906868
+      },
+      {
+        "url": "t2cn-eFjsxD3v.js",
+        "bytes": 109305,
+        "duration": 5.199999999953434
+      },
+      {
+        "url": "ui-MMp_O62q.css",
+        "bytes": 9058,
+        "duration": 4.600000000093132
+      },
+      {
+        "url": "catalog.json",
+        "bytes": 696118,
+        "duration": 5.200000000069849
+      },
+      {
+        "url": "manifest.json",
+        "bytes": 2827,
+        "duration": 2.599999999976717
+      },
+      {
+        "url": "search-worker-C8tjxwqN.js",
+        "bytes": 1768,
+        "duration": -2.700000000069849
+      },
+      {
+        "url": "1847.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 44602,
+        "duration": 2.299999999930151
+      },
+      {
+        "url": "112.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 189424,
+        "duration": 3.700000000069849
+      },
+      {
+        "url": "1102.json?v=eb87347cd7b9d80d31aa7ba4e4464f2ef1399299",
+        "bytes": 176786,
+        "duration": 3.199999999953434
+      }
+    ]
+  }
+]

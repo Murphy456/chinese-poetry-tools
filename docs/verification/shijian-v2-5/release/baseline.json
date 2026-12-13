@@ -1,0 +1,164 @@
+{
+  "seed": "shijian-25",
+  "naming": [
+    {
+      "input": {
+        "length": "1",
+        "gender": "masculine",
+        "style": "elegant",
+        "meaning": "peace"
+      },
+      "eligible": 69,
+      "recommended": 0,
+      "inspiration": 69,
+      "digest": "2b686ef4cec5115aab6302e47cf56dea7fcc988a7b1cf444a5253abb7031857a"
+    },
+    {
+      "input": {
+        "length": "1",
+        "gender": "feminine",
+        "style": "elegant",
+        "meaning": "peace"
+      },
+      "eligible": 69,
+      "recommended": 2,
+      "inspiration": 67,
+      "digest": "2648c245014db2438d6fa95ddd67c804f8c7cc41a3b72fefd254ef6e5896e5c2"
+    },
+    {
+      "input": {
+        "length": "1",
+        "elements": [
+          "metal"
+        ]
+      },
+      "eligible": 1,
+      "recommended": 1,
+      "inspiration": 0,
+      "digest": "6fdc59e444d15f1d0dd64092784beb654f71b322c6eb19e620c2de4149be3700"
+    },
+    {
+      "input": {
+        "length": "1",
+        "elements": [
+          "earth"
+        ]
+      },
+      "eligible": 1,
+      "recommended": 1,
+      "inspiration": 0,
+      "digest": "cdce2741fe9385bdc800eae7b6d8093da8c8c015fe38c2ee6977dec9ddb924af"
+    },
+    {
+      "input": {
+        "length": "2",
+        "gender": "feminine",
+        "style": "elegant",
+        "meaning": "peace"
+      },
+      "eligible": 236,
+      "recommended": 13,
+      "inspiration": 223,
+      "digest": "194f74c36e9f412cef385edccf5084ec8d5b1c14b97f0c8c8bd7e387d22d9ac5"
+    },
+    {
+      "input": {
+        "length": "2",
+        "gender": "feminine",
+        "style": "elegant",
+        "meaning": "peace",
+        "include": "清"
+      },
+      "eligible": 25,
+      "recommended": 1,
+      "inspiration": 24,
+      "digest": "11720e8c79ba40c33fcfa26025d24dfa9608eae432ba5e7c67988cecedc24873"
+    },
+    {
+      "input": {
+        "length": "2",
+        "gender": "feminine",
+        "style": "elegant",
+        "meaning": "peace",
+        "collection": "tang"
+      },
+      "eligible": 69,
+      "recommended": 3,
+      "inspiration": 66,
+      "digest": "cb41548925f456b809a982872359cd21de0f7c7df16593ab376f8c46d23e7faf"
+    }
+  ],
+  "search": [
+    {
+      "word": "月",
+      "totals": [
+        57038,
+        30,
+        9892
+      ],
+      "digest": "6d7bed43e1162dbafe57c9efb4f358ffa095161e352ddee63361684a03d8d5b1"
+    },
+    {
+      "word": "明月",
+      "totals": [
+        4778,
+        1,
+        129
+      ],
+      "digest": "66de1ade8e6baf51392bdd49e6a1514b418957cec49a84bad0f3150438a27ed1"
+    },
+    {
+      "word": "清安",
+      "totals": [
+        15,
+        0,
+        1
+      ],
+      "digest": "d2af80a41e41f7eadb3ddb57b7ba8cf5ec3b82668e8499f858acfbcc253190bc"
+    },
+    {
+      "word": "松间照",
+      "totals": [
+        1,
+        0,
+        0
+      ],
+      "digest": "ded7871ea930d74b29d4d24a7959e6cc3d8cb39daec54f3b710145416659159f"
+    },
+    {
+      "word": "李白",
+      "totals": [
+        391,
+        1,
+        102
+      ],
+      "digest": "105199679ebfb364f6b124d1bbfd059741cb33a8dda8566382774a0e7f1c3984"
+    },
+    {
+      "word": "山居秋暝",
+      "totals": [
+        0,
+        0,
+        1
+      ],
+      "digest": "7f3bd004b05b18a40b44c3f46a8e5a8d3c5308a92c2b95599b4369e38e80b6b4"
+    },
+    {
+      "word": "照清泉",
+      "totals": [
+        2,
+        0,
+        0
+      ],
+      "digest": "626961ea3558b3feb56d779904e80972e1a21b84eecb0f50537d05603c70c6a6"
+    }
+  ],
+  "points": [
+    10,
+    10,
+    20,
+    30,
+    40,
+    60
+  ]
+}

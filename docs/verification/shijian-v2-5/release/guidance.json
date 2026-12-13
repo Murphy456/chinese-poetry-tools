@@ -1,0 +1,54 @@
+{
+  "targets": [
+    "site"
+  ],
+  "totalFindings": 3,
+  "guides": [
+    {
+      "guideId": "js",
+      "retrieveCommand": "npx modern-web-guidance retrieve js",
+      "count": 3,
+      "rules": [
+        {
+          "ruleId": "js/copying-array-methods",
+          "summary": "Replace shallow-copy array sorting, reversing, and reverse search with toSorted(), toReversed(), findLast(), and findLastIndex().",
+          "verifierRubric": {
+            "keepWhen": [
+              "Array (or TypedArray via .slice()) copied via [...arr], arr.slice(), arr.slice(0), or arr.concat()."
+            ],
+            "dropWhen": [
+              "Spread [...x] on non-Array iterable (Set, Map, NodeList, HTMLCollection, DOMTokenList, FileList, arguments, string).",
+              "Sparse holes (slice preserves holes; toSorted fills undefined), callback index/array args for findLast/findLastIndex (does not apply to toReversed() or toSorted()), or un-inverted findIndex.",
+              "Visible project configuration in snippet targets pre-ES2023 (explicit engines.node < 20 or tsconfig lib/target older than ES2023; do not drop code merely because it uses var, ES5 syntax, or sits in a library/vendor file) or feature guards/polyfills."
+            ]
+          },
+          "count": 3,
+          "findings": [
+            {
+              "file": "src/tools/feihua/classics.js",
+              "line": 3,
+              "message": "Use rows.toSorted((a,b)=>{const i=classics.indexOf(a.text),j=classics.indexOf(b.text);return (i<0?10000:i)-(j<0?10000:j)||a.text.localeCompare(b.text,'zh-CN')}) instead of copying before .sort().",
+              "lineContent": "export function familiarFirst(rows){return rows.slice().sort((a,b)=>{const i=classics.indexOf(a.text),j=classics.indexOf(b.text);return (i<0?10000:i)-(j<0?10000:j)||a.text.localeCompare(b.text,'zh-CN')})}"
+            },
+            {
+              "file": "src/tools/feihua/ui.js",
+              "line": 115,
+              "message": "Use chars.toSorted() instead of copying before .sort().",
+              "lineContent": "if(!game.tiles||game.tiles.join('')!==chars.slice().sort().join(''))game.tiles=chars.slice().sort();"
+            },
+            {
+              "file": "src/tools/naming/query.js",
+              "line": 92,
+              "message": "Use expanded.toSorted((a, b) => a.editorOrder - b.editorOrder || a.candidateId.localeCompare(b.candidateId)) instead of copying before .sort().",
+              "lineContent": "const results = [...expanded].sort((a, b) => a.editorOrder - b.editorOrder || a.candidateId.localeCompare(b.candidateId)).filter(n => {"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "activeRuleCount": 52,
+  "activeGuideCount": 38,
+  "scannedFileCount": 51,
+  "note": "Checked 38 guides (52 deterministic rules; ~20% of the guidance corpus). Finding 3 items here only reflects deterministic legacy patterns; use 'search <topic>' for the rest of the catalog."
+}

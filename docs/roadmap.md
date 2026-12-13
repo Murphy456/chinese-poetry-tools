@@ -4,6 +4,8 @@
 
 ## 当前线上
 
+[诗间 V2.5 正式站](https://murphy456.github.io/chinese-poetry-tools/) · [验收数据、画面与发布记录](verification/shijian-v2-5/release/README.md)
+
 起名 V2.2 [已发布](verification/2026-12-12-naming-v2-2-release.md)。[后续修复](https://github.com/Murphy456/chinese-poetry-tools/commit/ead377748c6283c8c44b477d2dbe8e43ffbbe23c)处理高级筛选布局、飞花令热门字首屏和超时恢复。[五人试用 #44](https://github.com/Murphy456/chinese-poetry-tools/issues/44)及人工读音与出处复核独立跟踪，不作为查诗开工前置。
 
 ## 诗词检索 V2.3 已上线
@@ -24,13 +26,13 @@
 
 先并行评审完整原型、核验全库分句，再按依赖逐项开发。确认的 32 项选择见规格 §08。[规则校准与本地验收](verification/feihua-v2-4/README.md)已记录，PR #75 已合并，[Pages 与公网复测](verification/feihua-v2-4/README.md)通过。真实手机软键盘验证继续跟踪 #76。
 
-## 全站体验 V2.5 · 已选 A，待实施
+## 全站体验 V2.5 · 山水首页已上线
 
 [正式规格](specs/shijian-v2-5.md) · [16 项任务、依赖与需求对照](tasks/shijian-v2-5.md) · [原型参考图与基线](verification/shijian-v2-5/README.md) · [总任务 #77](https://github.com/Murphy456/chinese-poetry-tools/issues/77)
 
 从「松间照」找到王维原作，再选「清泉」起名、以「月」接诗或收藏。首页采用 A「山水」，桌面与手机同等优先。保留全库检索、起名推荐与飞花令规则。
 
-现状诊断和原型走查已完成。从 [#78](https://github.com/Murphy456/chinese-poetry-tools/issues/78) 公共设计和 [#79](https://github.com/Murphy456/chinese-poetry-tools/issues/79) 可复现检查开始，分项验证后由 [#92](https://github.com/Murphy456/chinese-poetry-tools/issues/92) 综合验收、[#93](https://github.com/Murphy456/chinese-poetry-tools/issues/93) 整版发布。真机专项继续跟踪 [#76](https://github.com/Murphy456/chinese-poetry-tools/issues/76)。当前正式版本仍为 V2.4。
+[PR #94](https://github.com/Murphy456/chinese-poetry-tools/pull/94) 整版合入，[PR #95](https://github.com/Murphy456/chinese-poetry-tools/pull/95) 修正今日一诗的异题同句。16 项任务已完成。[完整验收与公网复测](verification/shijian-v2-5/release/README.md)包含版本、测量、旧数据恢复和回退步骤。真实手机键盘与保存海报继续跟踪 [#76](https://github.com/Murphy456/chinese-poetry-tools/issues/76)。
 
 ## 后续方向
 
