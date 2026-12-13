@@ -105,7 +105,7 @@ try{
   await fresh.setInputFiles('#import-local',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('xx')});
   await fresh.getByText(/无法读取/).waitFor();
   assert.equal(await fresh.locator('.saved-item').count(),2);await fresh.close();
-  await p.keyboard.press('Escape');
+  await p.goBack();await p.locator('#verse').waitFor();
   const sibling=await context.newPage();
   await sibling.goto(base+'feihua/');await sibling.locator('[data-save]').first().click();
   await p.locator('.reader [data-save]').first().click();

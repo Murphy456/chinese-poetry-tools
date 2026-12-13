@@ -1,0 +1,283 @@
+html {
+  scroll-behavior: auto;
+  scroll-padding-block: 24px 104px;
+}
+body {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+.sample-line {
+  font-family: var(--serif);
+}
+main {
+  min-height: 65vh;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.mast-inner,
+.wordmark,
+.mast nav,
+.mast nav a,
+.site-foot,
+.theme-options {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.mast-inner {
+  min-height: 78px;
+}
+.wordmark {
+  font: 600 28px var(--serif);
+  gap: 11px;
+  letter-spacing: 0.08em;
+  margin-right: auto;
+}
+.sigil {
+  width: 36px;
+  height: 38px;
+  color: var(--hot);
+}
+.mast nav {
+  gap: 32px;
+}
+.mast nav a {
+  min-height: 46px;
+  gap: 6px;
+  font-weight: 500;
+}
+.mast nav a[aria-current] {
+  box-shadow: inset 0 -2px var(--btn);
+  font-weight: 700;
+  color: var(--btn);
+}
+.mast nav a:first-child,
+.mast nav svg {
+  display: none;
+}
+.mast .favorite-count {
+  color: var(--green);
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 5px;
+  font: 13px var(--sans);
+}
+#appearance {
+  width: 44px;
+  height: 44px;
+}
+.site-foot {
+  padding: 30px 0;
+  margin-top: 42px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-foot span {
+  margin-right: auto;
+}
+.theme-options {
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-block: 16px;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.samples section {
+  padding: 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.samples section > * + * {
+  margin-top: 16px;
+}
+.sample-line {
+  font-size: 23px;
+}
+.button.dark,
+.toast,
+.button.dark:hover {
+  background: var(--btn);
+  color: var(--inv);
+}
+.button:hover,
+.icon-button:hover {
+  outline: 1px solid var(--green);
+}
+dialog,
+input,
+select,
+textarea {
+  background: var(--panel);
+  color: var(--ink);
+}
+mark {
+  background: var(--gold);
+  color: var(--ink);
+}
+:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--hot);
+  outline-offset: 3px;
+}
+button,
+a,
+summary {
+  scroll-margin: 6px;
+  touch-action: manipulation;
+}
+[hidden] {
+  display: none !important;
+}
+.page-intro.wrap {
+  padding: 32px 0 24px;
+}
+.page-intro h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 0 0 6px;
+}
+.page-intro .breadcrumb,
+.page-intro .kicker {
+  display: none;
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .mast-inner {
+    min-height: 57px;
+  }
+  .wordmark {
+    font-size: 24px;
+    gap: 8px;
+  }
+  .sigil {
+    width: 29px;
+    height: 32px;
+  }
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+  .mast nav {
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--panel);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+  .mast nav a,
+  .mast nav a:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 52px;
+    position: relative;
+  }
+  .mast nav a[aria-current] {
+    box-shadow: none;
+    background: var(--surface);
+    border-radius: 12px;
+  }
+  .mast nav svg {
+    display: block;
+  }
+  .mast .desktop {
+    display: none;
+  }
+  .mast .favorite-count {
+    position: absolute;
+    top: -3px;
+    left: 52%;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+  body[data-page='poem'] .mast nav,
+  body.playing .mast nav {
+    display: none;
+  }
+  .toast {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+  .site-foot {
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .site-foot span {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body .line-number {
+  color: var(--muted);
+  font-size: 13px;
+}
+body .text-action,
+body .field-help,
+body .optional,
+body .muted,
+body .line-meta,
+body .text-link,
+body .poem-credit,
+body .collection-label {
+  font-size: max(13px, 0.82rem);
+}
+body .button.dark:hover {
+  box-shadow: 0 0 0 2px var(--line);
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+.mast .favorite-count {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  input,
+  select,
+  textarea,
+  #lookup .lookup-box input {
+    font-size: 16px;
+  }
+  .mast nav .favorite-count {
+    font-size: 12px;
+  }
+  .mast .favorite-count:empty {
+    display: none;
+  }
+}

@@ -13,7 +13,7 @@ export async function catalog(){
 export async function lookup(text){
  const m=await manifest(),id=bucket(text),key=m.revision+':'+id;
  if(!cache.has(key))cache.set(key,read(id+'.json?v='+m.revision).catch(e=>{cache.delete(key);throw e}));
- const shard=await cache.get(key);if(shard.revision!==m.revision){cache.delete(key);throw Error('诗库已更新，请刷新后继续。')}
+ const shard=await cache.get(key);if(shard?.revision!==m.revision||!Array.isArray(shard.rows)||!shard.rows.every(row=>Array.isArray(row)&&typeof row[0]==='string'&&Array.isArray(row[1])&&row[1].length&&row[1].every(id=>Number.isSafeInteger(id)&&id>=0&&id<m.poems))){cache.delete(key);throw Error('分句数据缺失或已更新，请重试。')}
  if(cache.size>12)cache.delete(cache.keys().next().value);
  const found=shard.rows.find(r=>r[0]===text);if(!found)return null;
  const poems=await Promise.all(found[1].slice(0,12).map(poemById));

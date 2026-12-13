@@ -22,3 +22,10 @@ test('备份第二项写入失败时，两份原记录均保留',async()=>{
  globalThis.localStorage={getItem:k=>store.get(k)??null,setItem(k,v){if(k==='shijian:favorites:v1'&&!failed){failed=true;throw Error('quota')}store.set(k,v)},removeItem:k=>store.delete(k)};
  assert.throws(()=>commitImport(blank(),[]));assert.equal(store.get(RECORD_KEY),'old-game');assert.equal(store.get('shijian:favorites:v1'),'old-fav');delete globalThis.localStorage;
 });
+
+test('练习备份预览报告全部超限数，同时计入重复和无效记录',()=>{
+ const data=blank();data.pending=Array.from({length:200},(_,i)=>({text:'输入'+i,day:'2026-12-13'}));
+ const game={...blank(),pending:[data.pending[0],{},...['甲','乙'].map(text=>({day:'2026-12-13',text}))]};
+ const plan=previewImport(JSON.stringify({version:2,game,items:[]}),data);
+ assert.equal(plan.over,2);assert.equal(plan.duplicates,1);assert.equal(plan.invalid,1);assert.equal(data.pending.length,200);
+});

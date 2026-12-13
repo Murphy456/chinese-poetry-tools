@@ -22,6 +22,7 @@ async function get(path) {
   return result;
 }
 export const manifest = () => get('manifest.json');
+export const dailyWork=(index,revision)=>get(`daily/${index}.json?v=${revision}`);
 export const names = () => get('names.json');
 export const namingDictionary = () => get('naming-dictionary.json');
 export async function poemById(id) {

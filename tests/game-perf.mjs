@@ -23,10 +23,10 @@ try{
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.CHROMIUM_EXECUTABLE_PATH}:{})});
  for(const text of ['明月松间照','秦时明月汉时关','烟笼寒水月笼沙']){
   const page=await browser.newPage();page.setDefaultTimeout(15000);const requests=[];page.on('request',r=>requests.push(r.url()));
-  await page.goto(base+'feihua/play/');await page.click('[data-mode=free]');await page.click('#start');await page.locator('#answer').waitFor();
+  await page.goto(base+'feihua/play/');await page.click('[data-mode=free][data-method=recite]');await page.click('#start');await page.locator('#answer').waitFor();
   for(const state of ['cold','cached']){
    await page.fill('#game-input',text);const start=Date.now();await page.click('#submit');await page.waitForFunction(()=>document.querySelector('#submit')&&!document.querySelector('#submit').disabled);
-   const ms=Date.now()-start;assert.ok(ms<(state==='cold'?3000:1000),state+ms);results.push({text,state,ms,requests:requests.length,status:await page.innerText('#game-status')});
+   const ms=Date.now()-start;assert.equal(await page.innerText('#points'),'10');assert.ok(ms<(state==='cold'?3000:1000),state+ms);results.push({text,state,ms,requests:requests.length,status:await page.innerText('#game-status')});
   }
   const resources=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>({url:r.name.split('/').pop(),bytes:r.transferSize,duration:r.duration})));
   results.push({text,resources});await page.close();

@@ -1,18 +1,22 @@
+import {home,mountHome} from './home.js';
+import {navigation,footer,themePicker,guide} from './lib/shell.js';
 import {backupControls,toolbar} from './lib/backup.js';
 import {initReader} from './tools/search/reader.js';
-import {lookup,examples,link} from './tools/search/view.js';
+import {link} from './tools/search/view.js';
 import {setupLookup} from './tools/search/history.js';
 import {initSearch} from './tools/search/page.js';
 import { popular, pageSize as size } from './lib/feihua.js';
 import { simplifyChinese } from './lib/loading.js';
 import './style.css';
 import './tools/search/search.css';
+import './shell.css';
+import './home.css';
 import { namingView, mountNaming } from './tools/naming/page.js';
 import { escapeHTML as esc } from './lib/html.js';
 import { COLLECTIONS, validateCharacter, sourceURL, favoriteKey } from './lib/core.js';
 import { base, manifest, names, namingDictionary, poemById, linesByIds, searchCharacter } from './lib/data.js';
 import { loadFavorites, saveFavorites } from './lib/storage.js';
-import { tools } from './data/tools.js';
+
 const $ = (s, root = document) => root.querySelector(s);
 const href = path => new URL(path, base).href;
 const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -29,29 +33,27 @@ const icons = `<svg class="sprite" aria-hidden="true"><defs>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 4-4 5-7m3-5c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></symbol>
 </defs></svg>`;
-function nav() { return `<header class="header"><div class="nav wrap"><a class="brand" href="${href('')}"><span class="brand-mark">${icon('leaf')}</span>诗间<span class="brand-en">SHIJIAN</span></a><nav aria-label="主导航"><a ${page==="search"?'aria-current="page"':""} href="${href('search/')}">查诗</a><a ${page==='naming'?'aria-current="page"':''} href="${href('naming/')}">诗词起名</a><a ${['feihua','game'].includes(page)?'aria-current="page"':''} href="${href('feihua/play/')}">飞花令</a><a ${page==='about'?'aria-current="page"':''} href="${href('about/')}">数据与来处</a></nav><button class="favorite-nav" id="open-favorites">${icon('star')}<span>收藏</span><span class="favorite-count">${favorites.length}</span></button></div></header>`; }
-function footer() { return `<footer class="footer wrap"><div><a class="brand small" href="${href('')}">诗间<span class="brand-en">SHIJIAN</span></a><p>让诗词走进日常，也让好句子有处可寻。</p></div><div class="footer-links"><a href="${href('about/')}">数据与开源</a><a href="https://github.com/Murphy456/chinese-poetry-tools">GitHub ${icon('arrow')}</a><span>免费使用 · 无需登录</span></div></footer>`; }
-function toolCards() { return tools.map(t => `<a class="tool-card ${t.color}" href="${href(t.id==='feihua'?'feihua/play/':t.id+'/')}"><div class="tool-top"><span class="tool-icon">${icon(t.icon)}</span><span class="micro">${t.index} / ${t.tag}</span></div><h3>${t.title}</h3><p>${t.description}</p><span class="tool-action">${t.action}${icon('arrow')}</span></a>`).join(''); }
-function home() { return `<main id="main"><section class="hero grid-bg"><div class="wrap hero-inner"><div class="lookup-hero"><div class="eyebrow"><span class="status-dot"></span>诗间 · 诗词工具箱</div><h1>记得半句，<br>也能找到<span class="accent">整首诗。</span></h1>${lookup()}${examples}<div id="recent"></div></div><div class="poem-orbit" aria-hidden="true"><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><span class="orbit-dot"></span><span class="vertical-poem"><span><i>明</i><i>月</i><i>松</i><i>间</i><i>照</i></span><span><i>清</i><i>泉</i><i>石</i><i>上</i><i>流</i></span></span><span class="orbit-stamp">诗<br>间</span><span class="orbit-caption">王维 · 山居秋暝</span></div></div></section><section class="wrap tools-section"><div class="section-heading"><div><span class="kicker">THE TOOLBOX</span><h2>诗词的用处，不止于背诵。</h2></div><p>挑一件小工具，把诗意用起来。</p></div><div class="tool-grid">${toolCards()}</div></section><section class="wrap source-band"><div class="source-title">${icon('book')}<div><h2>好用，也要有据可查。</h2><p>数据来自 chinese-poetry 开源诗词库，原句与出处一起保留。</p></div></div><div class="data-stats" id="home-stats"><span>诗经</span><span>楚辞</span><span>唐诗</span><span>宋诗</span><span>宋词</span></div><a class="text-link" href="${href('about/')}">看看这些诗从哪里来 ${icon('arrow')}</a></section><section class="wrap quiet-quote"><span class="quote-symbol">“</span><blockquote>诗意，原来就在日常之间。</blockquote><p>从一个字、一句诗，开始就好。</p></section></main>`; }
 const options = () => `<option value="">全部诗集</option>${COLLECTIONS.map(c => `<option value="${c.id}">${c.label}</option>`).join('')}`;
 function pageTitle(kicker, title, desc, color) { return `<div class="page-intro wrap"><a class="breadcrumb" href="${href('')}">首页 <span>/</span> 工具箱</a><span class="kicker ${color}">${kicker}</span><h1>${title}</h1><p>${desc}</p></div>`; }
 function naming() { return namingView({ intro: pageTitle, icon }); }
 function feihua() { return `<main id="main">${pageTitle('ONE CHARACTER, A THOUSAND LINES','拈一个字，接一场飞花令。','一时想不起下一句？从一个字出发，让诗句来找你。','lilac-text')}<div class="wrap"><section class="search-panel"><form id="feihua-form"><div class="search-line"><label class="search-label" for="char-input">这次，飞哪个字？</label><div class="search-input">${icon('search')}<input id="char-input" name="char" value="月" placeholder="输入一个汉字" maxlength="2" autocomplete="off" aria-describedby="char-help"><button class="button dark" type="submit">以字寻诗 ${icon('arrow')}</button></div></div><div class="popular"><span id="char-help">试试这些字</span>${popular.map(c=>`<button type="button" data-char="${c}">${c}</button>`).join('')}<span class="simple-note">简体、繁体都可以</span></div><div class="feihua-filters"><label>诗集<select name="collection">${options()}</select></label><label>句子长度<select name="length"><option value="">不限字数</option><option value="5">五言 · 5字</option><option value="7">七言 · 7字</option></select></label><label>字的位置<select name="position"><option value="">不限位置</option>${Array.from({length:7},(_,i)=>`<option value="${i+1}">第 ${i+1} 个字</option>`).join('')}</select></label><button type="reset" class="reset">重置筛选</button></div><p id="feihua-error" class="form-error" role="alert"></p></form></section><section class="line-results-section" aria-label="诗句结果"><div class="results-heading"><div><h2 id="feihua-title">诗里的一轮明月。</h2><p id="feihua-summary" role="status">正在寻找诗句…</p></div><button class="button light small-button" id="random-page" type="button">${icon('shuffle')} 随机一页</button></div><div id="line-results" class="line-list"></div><div id="feihua-pagination" class="pagination"></div><p class="results-note">按句中出现的字检索，不跨标点拼接。常见作者的诗句优先展示，也收录更多值得发现的作品。</p></section></div></main>`; }
 function about() { return `<main id="main">${pageTitle('WORDS HAVE ROOTS','每一句诗，都有来处。','先把数据用扎实，再慢慢长出更多好用的小工具。','')}<div class="wrap about-layout"><section class="about-card"><h2>诗词从哪里来</h2><p>诗间基于 <a href="https://github.com/Murphy456/chinese-poetry-tools">Murphy456/chinese-poetry-tools</a> 构建，原始数据库由 <a href="https://github.com/chinese-poetry/chinese-poetry">chinese-poetry 社区</a>整理。本版接入诗经、楚辞、唐诗、宋诗与宋词。</p><p>诗句展示和查询默认使用 OpenCC 转换后的简体文本。打开「查看原作」可以对照仓库原文；原始数据保留原样。宋词以词牌标识作品，未补写不存在的独立题名。</p><div id="about-stats"><p>正在读取本版数据统计…</p></div><p class="results-note">跳过空正文，按诗集、作者、题名和规范化正文去重；句内含缺字符号或非汉字注记的分句暂不进入飞花令索引，详情仍保留。异体、通假与版本差异可能造成常见写法查不到。</p></section><section class="about-card"><h2>起名，如何选出候选</h2><p>从真实诗句中选取适合作为名字灵感的字词，再按意象组织。当前是有限的编辑候选表，所有出处都在构建时重新核验。姓名组合和条件筛选在浏览器完成。</p><p>名字旁的说明和偏好标签是AI辅助编辑，不冒称人工审定；单字名须另作取用复核，保留同一原句。请结合姓氏读一读，再判断是否合适。五行仅作可查依据的编辑文化分类，争议与未知不计入匹配；不做命理、运势或重名率评分。</p><h2>输入与收藏</h2><p>查诗历史与收藏保存在当前浏览器。分享前请检查链接中的关键词，导出的收藏文件可能含有姓名和读音。可随时清空本地历史。无需注册。姓氏和筛选条件在本机处理；加载诗句时会向本站请求对应数据文件。清除浏览器数据会移除收藏，换机前请先导出备份。</p><h2>一起把诗词用起来</h2><p>新诗集可接入统一数据层，新工具可加入工具目录。你可以在 <a href="https://github.com/Murphy456/chinese-poetry-tools">GitHub 仓库</a>查看源码、规范和后续计划。</p><a class="license-link" href="${href('LICENSE.txt')}">查看 MIT 开源许可 ${icon('arrow')}</a><p class="results-note">简繁转换：<a href="https://github.com/nk2028/opencc-js">opencc-js</a> · <a href="${href('licenses/opencc-js.txt')}">组件许可</a> · <a href="${href('licenses/pinyin-pro.txt')}">pinyin-pro 3.29.5 · MIT</a> · <a href="${href('licenses/opencc-third-party.md')}">词库声明</a> · <a href="${href('licenses/Apache-2.0.txt')}">Apache 2.0</a></p></section></div></main>`; }
-$('#app').innerHTML = icons + nav() + ({ home, naming, feihua, about, author:()=>'<main id="main"></main>', poem:()=>'<main id="main"></main>', game:()=>'<main id="main" class="game-root"></main>', search:()=>'<main id="main"></main>' }[page] || home)() + footer() + `<div class="toast" id="toast" role="status" hidden></div><dialog id="detail-dialog"><div class="dialog-heading"><span class="kicker">诗与来处</span><button class="icon-button" data-close aria-label="关闭弹窗">${icon('close')}</button></div><div id="dialog-content"></div></dialog>`;
+$('#app').innerHTML = icons + navigation(page,favorites.length) + ({ 'style-guide':guide, favorites:()=>'<main class="wrap library" id="main"></main>', home, naming, feihua, about, author:()=>'<main id="main"></main>', poem:()=>'<main id="main"></main>', game:()=>'<main id="main" class="game-root"></main>', search:()=>'<main id="main"></main>' }[page] || home)() + footer() + `<div class="toast" id="toast" role="status" hidden></div><dialog id="detail-dialog" aria-label="诗间" closedby="any"><div class="dialog-heading"><span class="kicker">诗与来处</span><button class="icon-button" data-close commandfor="detail-dialog" command="close" aria-label="关闭弹窗">${icon('close')}</button></div><div id="dialog-content"></div></dialog>`;
 let toastTimer;
 function toast(text) { clearTimeout(toastTimer); $('#toast').textContent = text; $('#toast').hidden = false; toastTimer = setTimeout(()=>$('#toast').hidden=true,3500); }
 const dialog = $('#detail-dialog');
-dialog.addEventListener('close', () => restoreFocus?.focus());
-$('[data-close]').onclick = () => dialog.close();
-dialog.addEventListener('click', e => { if (e.target === dialog && (e.clientX < dialog.getBoundingClientRect().left || e.clientX > dialog.getBoundingClientRect().right || e.clientY < dialog.getBoundingClientRect().top || e.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
+dialog.addEventListener('close', () => restoreFocus?.focus({preventScroll:true}));
+if(!('commandForElement' in HTMLButtonElement.prototype)) $('[data-close]').onclick = () => dialog.close();
+dialog.addEventListener('click', e => { if (!('closedBy' in dialog) && e.target === dialog && (e.clientX < dialog.getBoundingClientRect().left || e.clientX > dialog.getBoundingClientRect().right || e.clientY < dialog.getBoundingClientRect().top || e.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
 function showDialog(html) { if (!dialog.open) restoreFocus = document.activeElement; $('#dialog-content').innerHTML = html; if (!dialog.open) dialog.showModal(); }
 function updateFavoriteButtons() {
   $('.favorite-count').textContent = favorites.length;
   document.querySelectorAll('[data-save]').forEach(button => { const saved = favorites.some(f => f.key === button.dataset.save); button.classList.toggle('is-saved', saved); button.setAttribute('aria-pressed', String(saved)); button.setAttribute('aria-label', saved ? '取消收藏' : '收藏'); });
 }
 function syncFavorites(){
-  favorites=loadFavorites();updateFavoriteButtons();
+  const next=loadFavorites();
+  if(page==='favorites'&&JSON.stringify(next)!==JSON.stringify(favorites)){showFavorites();toast('收藏已变化，请重新预览后再导入。');return}
+  favorites=next;updateFavoriteButtons();
 }
 window.addEventListener('storage',syncFavorites);
 window.addEventListener('pageshow',syncFavorites);
@@ -65,7 +67,7 @@ function toggleFavorite(item) {
 }
 function showFavorites() {
   favorites=loadFavorites();updateFavoriteButtons();
-  showDialog(`<h2>收藏的诗意 <span class="count-text">${favorites.length}</span></h2><p class="muted">保存在当前浏览器，换设备不会同步。</p>${toolbar}<p><a class="text-link" href="${href('feihua/play/?view=records')}">飞花令练习记录与整合备份</a></p><div class="saved-list" id="saved-list">${favorites.length ? favorites.map(f=>`<article class="saved-item"><div><h3>${esc(f.label)}</h3><p>${esc(f.context)}</p>${f.uid?'<a class="text-link" href="'+link('poem',{id:f.uid})+'">查看作品</a>':''}${f.pronunciation ? `<p>${esc(f.pronunciation.text)} · 保存时的读音快照</p>` : !f.key.startsWith('name:') ? '' : `<p>历史收藏：保留保存时的内容，未推断姓氏或读音。</p>`}${f.explanation ? `<details><summary>保存时的解释</summary><p class="saved-explanation">${esc(f.explanation)}</p></details>` : ''}</div><div class="card-actions"><a class="text-action" href="${esc(/^https:\/\/github\.com\/Murphy456\/chinese-poetry(?:-tools)?\/blob\//.test(f.source||'') ? f.source : 'https://github.com/Murphy456/chinese-poetry-tools')}" target="_blank" rel="noopener">保存时的出处</a><button class="text-action" data-remove="${esc(f.key)}">移除</button></div></article>`).join('') : `<div class="empty-state">${icon('star')}<h3>还没有收藏</h3><p>看到喜欢的名字或诗句，点一下星星就能留在这里。</p></div>`}</div>${favorites.length?'<button class="button light" id="clear-favorites">清空收藏</button>':''}`);
+  $('#main').innerHTML=`<h1>我的收藏 <span class="count-text">${favorites.length}</span></h1><p class="muted">仅保存在当前浏览器，最多 200 项。移除仅影响所选收藏，清空会删除全部收藏，保留练习和对比。</p>${toolbar}<p><a class="text-link" href="${href('feihua/play/?view=records')}">飞花令练习记录与整合备份</a></p><div class="saved-list" id="saved-list">${favorites.length ? favorites.map(f=>`<article class="saved-item"><div><small>${({name:"名字",poem:"作品",line:"诗句"})[f.key.split(":")[0]]||"收藏"}</small><h3>${esc(f.label)}</h3><p>${esc(f.context)}</p>${f.uid?'<a class="text-link" href="'+link('poem',{id:f.uid})+'">查看作品</a>':''}${f.excerpt?`<details><summary>保存时的原文</summary><p class="saved-explanation">${esc(f.excerpt)}</p></details>`:""}${f.pronunciation ? `<p>${esc(f.pronunciation.text)} · 保存时的读音快照</p>` : !f.key.startsWith('name:') ? '' : `<p>历史收藏：保留保存时的内容，未推断姓氏或读音。</p>`}${f.explanation ? `<details><summary>保存时的解释</summary><p class="saved-explanation">${esc(f.explanation)}</p></details>` : ''}</div><div class="card-actions"><a class="text-action" href="${esc(/^https:\/\/github\.com\/Murphy456\/chinese-poetry(?:-tools)?\/blob\//.test(f.source||'') ? f.source : 'https://github.com/Murphy456/chinese-poetry-tools')}" target="_blank" rel="noopener">保存时的出处</a><button class="text-action" data-remove="${esc(f.key)}">移除</button></div></article>`).join('') : `<div class="empty-state">${icon('star')}<h3>还没有收藏</h3><p>看到喜欢的名字或诗句，点一下星星就能留在这里。</p></div>`}</div>${favorites.length?'<button class="button light" id="clear-favorites">清空收藏</button>':''}<p id="no-match" hidden>没有符合条件的收藏，试试更换分类或关键词。</p>`;
   const snapshot=JSON.stringify(favorites);
   backupControls(favorites,next=>{
     if(JSON.stringify(loadFavorites())!==snapshot||!saveFavorites(next))return false;
@@ -73,7 +75,14 @@ function showFavorites() {
   });
   $('#clear-favorites')?.addEventListener('click', e => { if (e.target.dataset.confirm !== 'yes') { e.target.dataset.confirm='yes'; e.target.textContent='再点一次，确认清空'; return; } if(JSON.stringify(loadFavorites())!==snapshot){showFavorites();toast("收藏已变化，请重新确认。");return} if (saveFavorites([])) { favorites=[]; updateFavoriteButtons(); showFavorites(); } else toast('浏览器暂时无法保存变更。'); });
 }
-$('#open-favorites').onclick = showFavorites;
+themePicker(showDialog,toast);
+if(history.state?.returnFavorite)$('#open-favorites').focus({preventScroll:true});
+$('#open-favorites').addEventListener('click',()=>history.replaceState({...history.state,returnFavorite:true},''));
+if(page==='style-guide'){
+ $('#retry-sample').onclick=()=>{$('#sample-status').textContent='✓ 重试成功'};
+ $('#sample-kind').onclick=e=>{const chosen=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',String(chosen));e.target.textContent=chosen?'同句 ✓':'同句'};
+}
+if(page==='style-guide')$('#try-dialog').onclick=()=>showDialog('<h2>这是一个示例</h2><p>按 Esc 或关闭按钮返回。</p>');
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); toast('已复制'); } catch { showDialog(`<h2>复制这份诗意</h2><p>浏览器未允许自动复制，可选中下面的文字手动复制。</p><textarea class="copy-text" readonly aria-label="待复制文本">${esc(text)}</textarea>`); $('.copy-text').select(); }
 }
@@ -96,7 +105,7 @@ document.addEventListener('click', e => {
   if(savedPoem) showPoem(Number(savedPoem.dataset.savedPoem));
   if(remove) { const next=loadFavorites().filter(f=>f.key!==remove.dataset.remove); if(saveFavorites(next)) { favorites=next; updateFavoriteButtons(); showFavorites(); } else toast('浏览器暂时无法保存变更。'); }
 });
-function actions(key, poemId) { return `<div class="card-actions"><button class="text-action" data-poem="${poemId}">查看原作 ${icon('arrow')}</button><div class="action-icons"><button class="icon-button" data-copy="${esc(key)}" aria-label="复制">${icon('copy')}</button><button class="icon-button" data-save="${esc(key)}" aria-label="收藏" aria-pressed="false">${icon('star')}</button></div></div>`; }
+function actions(key, poemId, compact=false) { return `<div class="card-actions">${compact?'':`<button class="text-action" data-poem="${poemId}">查看原作 ${icon('arrow')}</button>`}<div class="action-icons"><button class="icon-button" data-copy="${esc(key)}" aria-label="复制">${icon('copy')}</button><button class="icon-button" data-save="${esc(key)}" aria-label="收藏" aria-pressed="false">${icon('star')}</button></div></div>`; }
 function pagination(target,pageIndex,total,size,go) {
   const count=Math.ceil(total/size), el=$(target);
   el.innerHTML=count>1?`<button class="button light small-button" data-prev ${pageIndex===0?'disabled':''}>← 上一页</button><span>第 ${pageIndex+1} / ${count.toLocaleString()} 页</span><button class="button light small-button" data-next ${pageIndex>=count-1?'disabled':''}>下一页 →</button>`:'';
@@ -116,11 +125,12 @@ async function initFeihua() {
   const form=$('#feihua-form');
   const embedded = JSON.parse($('#first-pages')?.textContent || '{"pages":{}}');
   let ticket=0, result;
+  const initialPage=Number(new URLSearchParams(location.search).get('page'));
   const paint=async(index=0, request=ticket)=>{
     const query = result;
     const {char, total, filters, first} = query;
     $('#line-results').innerHTML='<div class="loading">正在翻到这一页…</div>';
-    $('#feihua-pagination').innerHTML='';
+    $('#feihua-pagination').replaceChildren();
     try {
       let lines, poems;
       if (!index && first) {
@@ -142,6 +152,9 @@ async function initFeihua() {
         const highlighted=Array.from(l.text).map(c=>c===char?`<mark>${esc(c)}</mark>`:esc(c)).join('');
         return `<article class="line-card"><span class="line-number">${String(index*size+i+1).padStart(2,'0')}</span><div class="line-content"><h3>${highlighted}</h3><p class="poem-credit">${esc(p.author)} · ${esc(p.title)}<span class="collection-label">${COLLECTIONS.find(c=>c.id===p.collection).label}</span></p></div>${actions(key,l.poemId)}</article>`;
       }).join(''):empty('这一次，还没有找到','换一个字，或放宽诗集、字数和位置条件再试试。');
+      const currentUrl=new URL(location.href);
+      if(index)currentUrl.searchParams.set('page',String(index+1));else currentUrl.searchParams.delete('page');
+      history.replaceState(history.state,'',currentUrl);
       pagination('#feihua-pagination',index,total,size,n=>paint(n,++ticket)); updateFavoriteButtons();
       $('#feihua-summary').textContent=`找到 ${total.toLocaleString()} 条诗句${total?` · 正在看 ${index*size+1}–${Math.min((index+1)*size,total)} 条`:''}`;
     } catch(error) {
@@ -154,7 +167,7 @@ async function initFeihua() {
   const search=async()=>{
     const filters=Object.fromEntries(new FormData(form)), value=filters.char.trim();
     const request=++ticket;
-    $('#feihua-pagination').innerHTML='';
+    $('#feihua-pagination').replaceChildren();
     $('#random-page').disabled=true;
     $('#feihua-title').textContent='飞花令';
     if(!validateCharacter(value)) {
@@ -178,7 +191,7 @@ async function initFeihua() {
       for(const [key,value] of Object.entries({...filters,char})) if(value)url.searchParams.set(key,value);
       history.replaceState(null,'',url);
       $('#random-page').disabled=!result.total;
-      await paint(0,request);
+      await paint(request===1&&Number.isSafeInteger(initialPage)&&initialPage>0&&initialPage<=Math.ceil(result.total/size)?initialPage-1:0,request);
     } catch(error) {
       if(request!==ticket)return;
       $('#feihua-summary').textContent='未能完成这次查询';
@@ -195,10 +208,11 @@ async function initFeihua() {
 async function initStats() {
   try {
     const m=await manifest();
-    if(page==='home') $('#home-stats').innerHTML=`<div><strong>${(m.poems/10000).toFixed(1)}<small>万</small></strong><span>首诗词</span></div><div><strong>${m.collections.length}</strong><span>类诗集</span></div><div><strong>3</strong><span>件小工具</span></div>`;
+    if(page==='home') $('#home-stats').innerHTML=`<div><strong>${m.poems.toLocaleString("zh-CN")}</strong><span>首诗词</span></div><div><strong>${m.collections.length}</strong><span>类诗集</span></div>`;
     if(page==='about') $('#about-stats').innerHTML=`<table><caption>当前构建接入范围</caption><thead><tr><th>诗集</th><th>有效诗作</th><th>可查分句</th></tr></thead><tbody>${m.collections.map(c=>`<tr><td>${c.label}</td><td>${c.poems.toLocaleString()}</td><td>${c.lines.toLocaleString()}</td></tr>`).join('')}</tbody></table><div class="build-facts"><span>源文件 ${m.sourceFiles} 份</span><span>跳过空正文 ${m.skipped} 条</span><span>去重诗作 ${m.duplicates} 条</span><span>索引 ${m.characters.toLocaleString()} 个字</span></div><p class="results-note">构建数据约 ${(m.bytes/1024/1024).toFixed(1)} MiB，按需读取，不在首屏下载全库。输入摘要：<code>${m.sourceDigest.slice(0,16)}</code></p>`;
   } catch { if(page==='about') $('#about-stats').innerHTML='<p>统计暂时不可用，请刷新重试；上方来源链接仍可访问。</p>'; }
 }
+if(page==='favorites')showFavorites();
 if(page==='naming')initNaming();
 if(page==='feihua')initFeihua();
 if(page==='home'||page==='about')initStats();
@@ -211,10 +225,10 @@ const readerUI={
     const key=favoriteKey(kind,p,label);
     savedData.set(key,{key,uid:p.uid,label,excerpt:kind==='poem'?p.paragraphs.join('\n'):'',context:title,poemId:p.id,source:sourceURL(p)});
     copyData.set(key,(kind==='poem'?p.paragraphs.join('\n'):line)+'\n'+title);
-    return actions(key,p.id);
+    return actions(key,p.id,kind==='poem'&&page==='home');
   }
 };
-if(page==='home')setupLookup();
+if(page==='home'){setupLookup();mountHome(readerUI)}
 if(page==='search'||page==='author')initSearch(readerUI,page==='author');
 if(page==='poem')initReader(readerUI);
 
