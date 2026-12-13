@@ -22,7 +22,11 @@ function segment(chars,hit){
   const before=chars.slice(0,start).join('').trimEnd().split('\n').at(-1);
   const after=chars.slice(end).join('').trimStart().split('\n')[0];
   const center=highlight(line,[{start:hit.start-start,end:hit.end-start}]);
-  const html='<div class="excerpt">'+(before?'<p>'+esc(before)+'</p>':'')+'<strong>'+center+'</strong>'+(after?'<p>'+esc(after)+'</p>':'')+'</div>';
+  const cropStart=Math.max(0,hit.start-start-20),cropEnd=Math.min(end-start,hit.end-start+20);
+  const preview=(cropStart?'…':'')+highlight(chars.slice(start+cropStart,start+cropEnd).join(''),[{start:hit.start-start-cropStart,end:hit.end-start-cropStart}])+(cropEnd<end-start?'…':'');
+  const full=(before?'<p>'+esc(before)+'</p>':'')+'<strong>'+center+'</strong>'+(after?'<p>'+esc(after)+'</p>':'');
+  const long=cropStart||cropEnd<end-start||[before,after].some(x=>x&&Array.from(x).length>36);
+  const html='<div class="excerpt">'+(long?'<strong>'+preview+'</strong><details><summary>展开上下文</summary>'+full+'</details>':full)+'</div>';
   // Save the matching clause so Feihua and Search use the same favorite identity.
   const delim=/[，。！？；：,.!?;:\n]/u;
   let left=hit.start,right=hit.end;
@@ -47,9 +51,9 @@ export function card(p,word,kind,only,ui){
     <div class="work-foot"><a class="text-link" href="${go(main)}">阅读全文 →</a>${ui.controls(p,snippet.line,main?'line':'poem')}</div></article>`;
 }
 export function lookup(placeholder='输入诗句、诗人或作品名'){
-  return `<form id="lookup" action="${new URL('search/',base).href}"><label for="query">${placeholder}</label>
-    <div class="lookup-box"><input id="query" name="q" type="search" autocomplete="off" placeholder="${placeholder}">
+  return `<form id="lookup" action="${new URL('search/',base).href}"><label for="query">查诗</label>
+    <div class="lookup-box"><input id="query" aria-describedby="lookup-error" name="q" type="search" autocomplete="off" placeholder="${placeholder}">
     <button class="button dark" type="submit">查诗 →</button></div>
     <div id="lookup-error" role="alert"></div></form>`;
 }
-export const examples='<div class="suggestions">试试 '+['松间照','李白','山居秋暝'].map(q=>'<button data-word="'+q+'">'+q+'</button>').join('')+'</div>';
+export const examples='<div class="suggestions">试试 '+['松间照','李白','山居秋暝','月'].map(q=>'<button data-word="'+q+'">'+q+'</button>').join('')+'</div>';

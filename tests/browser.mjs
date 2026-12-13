@@ -24,7 +24,7 @@ try{
   const page=await context.newPage();
   const openAdvanced=async()=>{if(!await page.locator('#naming-advanced').evaluate(e=>e.open))await page.locator('#naming-advanced>summary').click();};const submitNaming=async()=>{await page.getByRole('button',{name:'寻找名字'}).click();await page.locator('#naming-form[aria-busy=false]').waitFor();}; activePage=page;const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('#home-stats strong').first().waitFor();
-  const requests=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name));assert.equal(requests.filter(p=>p.includes('/data/')).length,1,'home only loads manifest');
+  await page.locator('.today').waitFor();const requests=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name));assert.deepEqual(requests.filter(p=>p.includes('/data/')).map(p=>new URL(p).pathname.split('/data/')[1].split('/')[0]),['manifest.json','daily'],'home loads only manifest and daily poem');
   await page.screenshot({path:path.join(output,'home-1280.png'),fullPage:true});
   let namesFailed=false;await context.route('**/data/names.json',route=>{if(!namesFailed){namesFailed=true;return route.fulfill({status:503,body:'unavailable'});}return route.continue();});
   await page.goto(base+'naming/');await page.getByRole('button',{name:'重新加载',exact:true}).click();await page.locator('.name-card').first().waitFor();await context.unroute('**/data/names.json');
@@ -47,12 +47,12 @@ try{
   const fullName=await page.locator('.name-card h3').first().textContent();await page.getByRole('button',{name:'复制',exact:true}).first().click();assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(fullName));
   await page.getByRole('button',{name:'收藏',exact:true}).first().click();assert.equal(await page.locator('.favorite-count').innerText(),'1');
   await page.reload();await page.locator('.name-card').first().waitFor();assert.equal(await page.locator('.favorite-count').innerText(),'1');
-  await page.locator('#open-favorites').click();await page.getByText('保存时的解释',{exact:true}).click();assert.ok((await page.locator('.saved-explanation').innerText()).includes('明确条件：全部满足'));await page.keyboard.press('Escape');
+  await page.locator('#open-favorites').click();await page.getByText('保存时的解释',{exact:true}).click();assert.ok((await page.locator('.saved-explanation').innerText()).includes('明确条件：全部满足'));await page.goBack();await page.locator('.name-card').first().waitFor();
   assert.ok((await page.locator('.extraction').first().innerText()).includes('取字'));
   await page.getByRole('button',{name:/查看原作/}).first().click();await page.locator('.poem-text').waitFor();
   await page.getByText('对照仓库原文',{exact:true}).click();assert.ok((await page.locator('.original p').allTextContents()).length>0);await page.keyboard.press('Escape');
   assert.equal(await page.locator('dialog').isVisible(),false);
-  await page.locator('#open-favorites').click();await page.getByRole('button',{name:'移除',exact:true}).first().click();await page.keyboard.press('Escape');assert.equal(await page.locator('#open-favorites').evaluate(e=>e===document.activeElement),true,'favorite refresh restores focus to its opener');
+  await page.locator('#open-favorites').click();await page.getByRole('button',{name:'移除',exact:true}).first().click();await page.goBack();await page.locator('.name-card').first().waitFor();assert.equal(await page.locator('#open-favorites').evaluate(e=>e===document.activeElement),true,'favorite refresh restores focus to its opener');
   await openAdvanced();await page.locator('input[name=include]').fill('清');await page.locator('input[name=exclude]').fill('清');await submitNaming();await page.getByText('指定字也出现在避讳字中，请先调整冲突条件。').waitFor();
   await page.getByRole('button',{name:'重置条件'}).click();await page.locator('.name-card').first().waitFor();
   await openAdvanced();
@@ -128,7 +128,7 @@ try{
   await page.getByRole('button',{name:'重置条件'}).click();await page.locator('#naming-form[aria-busy=false]').waitFor();
   const builtNames=JSON.parse(fs.readFileSync(path.join(root,'data/names.json'))),oldName=builtNames.find(n=>n.name==='清泉');
   await page.evaluate(old=>localStorage.setItem('shijian:favorites:v1',JSON.stringify([old])),{key:`name:${oldName.uid}:陈清泉`,label:'陈清泉',context:'保存时的原句快照',poemId:oldName.poemId,source:`https://github.com/Murphy456/chinese-poetry-tools/blob/master/${oldName.path}`});
-  await page.reload();await page.locator('.name-card').first().waitFor();await page.locator('#open-favorites').click();await page.getByText('历史收藏：保留保存时的内容，未推断姓氏或读音。').waitFor();await page.keyboard.press('Escape');
+  await page.reload();await page.locator('.name-card').first().waitFor();await page.locator('#open-favorites').click();await page.getByText('历史收藏：保留保存时的内容，未推断姓氏或读音。').waitFor();await page.goBack();await page.locator('.name-card').first().waitFor();
   await openAdvanced();await page.locator('[name=surname]').fill('陈');await page.locator('[name=include]').fill('清泉');await submitNaming();await page.getByRole('button',{name:'取消收藏',exact:true}).waitFor();
   await openAdvanced();
   for(const width of [320,360,600,601,768,1024,1280,1506]){

@@ -1,10 +1,18 @@
 import {search} from './service.js';
 import {escapeHTML as esc} from '../../lib/html.js';
 import {COLLECTIONS} from '../../lib/core.js';
-import {normalize} from './text.js';
+import {normalize,positions} from './text.js';
 import {$,lookup,examples,authorLabel,card,link} from './view.js';
 import {remember,setupLookup} from './history.js';
 const names={all:'综合',lines:'诗句',people:'作者',titles:'作品',works:'收录作品'};
+function displayOrder(result){
+  if(Array.from(result.word).length===1)return ["lines","people","titles"];
+  const exact=s=>positions(s).chars.join('')===result.word;
+  const author=!result.people.error&&result.people.items.some(p=>exact(JSON.parse(p.key)[0]));
+  const title=!result.titles.error&&result.titles.items.some(p=>exact(p.title));
+  if(author)return title?['people','titles','lines']:['people','lines','titles'];
+  return title?['titles','lines','people']:['lines','people','titles'];
+}
 function options(list){
   return '<option value="">全部</option>'+list.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('');
 }
@@ -33,11 +41,11 @@ export function initSearch(ui,authorPage=false){
     $('#main').innerHTML='<p class="wrap">作者链接已失效，请重新查找。</p>';return;
   }
   const title=authorPage?authorLabel(identity):'诗词检索';
-  $('#main').innerHTML=`<div class="wrap library"><span class="kicker">${authorPage?'POET':'SEARCH'}</span><h1>${esc(title)}</h1>
+  $('#main').innerHTML=`<div class="wrap library"><h1>${esc(title)}</h1>
   ${authorPage?'<p id="identity">按署名和朝代归集，同名作品可能来自不同作者。</p>':''}
   ${lookup(authorPage?'在这位作者的作品中搜索':'输入诗句、诗人或作品名')}
   ${authorPage?'<button id="all-works">查看全部作品</button>':examples+'<div id="recent"></div><div class="type-tabs">'+['all','lines','people','titles'].map(k=>'<button data-type="'+k+'">'+names[k]+'</button>').join('')+'</div>'+filters()}
-  <p class="credit">优先显示同句或完整名称匹配，其次为常见作者。不同类别各自计数。</p>
+  
   <div role="status" id="status"></div><div id="hits" tabindex="-1"></div></div>`;
   if(!authorPage)setupLookup();
   let type='all',page=1,seq=0;
@@ -78,15 +86,16 @@ export function initSearch(ui,authorPage=false){
         select.innerHTML=options(Array.from(choices,key=>[key,authorLabel(key)]));
         select.value=state.author;
       }
-      const kinds=type==='all'?['lines','people','titles']:[type];
+      const kinds=type==='all'?displayOrder(result):[type];
       const single=Array.from(result.word).length===1;
       status.innerHTML=single?'<a class="text-link" href="'+link('feihua',{char:result.word})+'">去飞花令按字位查「'+esc(result.word)+'」 →</a>':'';
       ui.clear();
       out.innerHTML=kinds.map(k=>groupView(k,result,state,ui)).join('');
-      if(save&&!authorPage&&!kinds.some(k=>result[k].error))remember(q,result.word);
+      if(save&&!authorPage&&kinds.some(k=>result[k].total)&&!kinds.some(k=>result[k].error))remember(q,result.word);
       ui.refresh();
       if(restore&&history.state?.back){
-        const {index,y}=history.state.back;
+        const {index,y,opened=[]}=history.state.back;
+        out.querySelectorAll('details').forEach((d,i)=>d.open=opened.includes(i));
         out.querySelectorAll('a')[index]?.focus({preventScroll:true});
         window.scrollTo({top:y,behavior:'instant'});
       }else if(push&&page>1)out.focus();
@@ -101,7 +110,7 @@ export function initSearch(ui,authorPage=false){
   $('#query').oninput=()=>{seq++;$('#status').textContent='';$('#hits').replaceChildren();$('#lookup-error').textContent=''};
   $('#main').onclick=e=>{
     const a=e.target.closest('#hits a');
-    if(a)history.replaceState({back:{index:[...$('#hits').querySelectorAll('a')].indexOf(a),y:scrollY}},'');
+    if(a)history.replaceState({back:{opened:[...$('#hits').querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[]),index:[...$('#hits').querySelectorAll('a')].indexOf(a),y:scrollY}},'');
     const b=e.target.closest('button');if(!b)return;
     if(b.hasAttribute('data-retry'))show();
     if(b.dataset.n){page=Number(b.dataset.n);show({push:true})}

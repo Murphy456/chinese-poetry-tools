@@ -12,6 +12,8 @@ export default defineConfig({
     },
   }],
   build: { rolldownOptions: { input: {
+    favorites: path.resolve('site/favorites/index.html'),
+    guide: path.resolve('site/style-guide/index.html'),
     game: path.resolve('site/feihua/play/index.html'),
     author: path.resolve('site/author/index.html'),
     poem: path.resolve('site/poem/index.html'),

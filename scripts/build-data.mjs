@@ -15,8 +15,11 @@ const digest = crypto.createHash('sha256');
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 // Only delete our ignored, generated data directory, never upstream JSON.
 fs.rmSync(out, { recursive: true, force: true });
-for (const dir of ['chars', 'lines', 'poems']) fs.mkdirSync(path.join(out, dir), { recursive: true });
+for (const dir of ['chars', 'lines', 'poems','daily']) fs.mkdirSync(path.join(out, dir), { recursive: true });
 const write = (name, obj) => fs.writeFileSync(path.join(out, name), JSON.stringify(obj));
+const picks = JSON.parse(fs.readFileSync(path.join(root,'site/src/data/daily.json'),'utf8'));
+const calendar = new Map(picks.map(([uid,quote],index)=>[uid,{quote,index}]));
+if(!picks.length||calendar.size!==picks.length)throw Error('每日选目为空或含重复 UID');
 const lineSize = 2048, poemSize = 256;
 let lineBuffer = [], poemBuffer = [], lineCount = 0, poemCount = 0, skipped = 0, duplicates = 0, filesCount = 0;
 const postings = new Map(), totals = {}, seenPoems = new Set();
@@ -58,6 +61,12 @@ for (const collection of COLLECTIONS) {
       seenPoems.add(key);
       const id = poemCount++;
       const poem = { id, preferred: favoriteAuthors.has(toSimple(author)), untitled: !(item.title || item.rhythmic), uid: `${collection.id}-${item.id || crypto.createHash('sha256').update(key).digest('hex').slice(0,24)}`, title: toSimple(title), author: toSimple(author), collection: collection.id, era: collection.era, originalTitle: title, originalAuthor: author, original: text, paragraphs: simple, prologue: item.prologue || '', path: file, record, revision, metadata: Object.fromEntries(Object.entries(item).filter(([key]) => !['id','title','author','paragraphs','content','rhythmic'].includes(key))) };
+      if (calendar.has(poem.uid)) {
+        const {index,quote}=calendar.get(poem.uid);
+        if(!quote||!poem.paragraphs.some(line=>line.includes(quote))) throw Error('今日摘句与原作不符 '+poem.uid);
+        write('daily/'+index+'.json',{...poem,quote});
+        calendar.delete(poem.uid);
+      }
       poemBuffer.push(poem); stats.poems++;
       if (poemBuffer.length === poemSize) flushPoems();
       const clauses = [...new Set(simple.flatMap(splitClauses))];
@@ -94,7 +103,9 @@ namingStats.uniqueSingles = new Set(candidates.flatMap(n => n.singles.map(s => s
 namingStats.editorialDigest = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'site/src/data/naming/candidates.json'))).update(fs.readFileSync(path.join(root, 'site/src/data/naming/characters.json'))).update(fs.readFileSync(path.join(root, 'package-lock.json'))).digest('hex');
 write('naming-dictionary.json', dictionary);
 write('names.json', candidates);
-const manifest = { version: 1, revision, sourceDigest: digest.digest('hex'), collections: COLLECTIONS.map(c => ({ ...c, ...totals[c.id] })), poems: poemCount, lines: lineCount, characters: postings.size, input: Object.values(totals).reduce((n,s) => n+s.input,0), sourceFiles: filesCount, skipped, duplicates, lineSize, poemSize, namingCandidates: candidates.length, naming: namingStats };
+if(calendar.size) throw Error('选目缺少作品 '+[...calendar.keys()].join(','));
+console.log('Verified daily poems:',picks.length);
+const manifest = { daily:picks.length, version: 1, revision, sourceDigest: digest.digest('hex'), collections: COLLECTIONS.map(c => ({ ...c, ...totals[c.id] })), poems: poemCount, lines: lineCount, characters: postings.size, input: Object.values(totals).reduce((n,s) => n+s.input,0), sourceFiles: filesCount, skipped, duplicates, lineSize, poemSize, namingCandidates: candidates.length, naming: namingStats };
 write('manifest.json', manifest);
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(out, '../LICENSE.txt'));
 const licenses = path.join(out, '../licenses'); fs.mkdirSync(licenses, { recursive: true });
