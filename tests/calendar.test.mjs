@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { edition } from '../site/src/lib/calendar.js';
@@ -17,4 +18,15 @@ test('Beijing calendar rolls once at midnight across leap days, year boundaries 
   }
   assert.equal(edition(-8 * 3600000 - 1, 365).index, 364);
   assert.equal(edition(-8 * 3600000, 365).index, 0);
+});
+
+test('the daily list does not repeat an excerpt from a second edition of the same poem', () => {
+  const file = new URL('../site/src/data/daily.json', import.meta.url);
+  const picks = JSON.parse(readFileSync(file, 'utf8'));
+  const excerpts = new Set();
+  for (const [uid, quote] of picks) {
+    const text = quote.replace(/[\p{P}\s]/gu, '');
+    assert.ok(text && !excerpts.has(text), '每日摘句为空或重复 ' + uid + ' ' + quote);
+    excerpts.add(text);
+  }
 });
